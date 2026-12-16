@@ -1,0 +1,74 @@
+:root { --purple: #5038ca; --ink: #171b32; --muted: #555f78; --rule: #dadbe8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #191723; color: var(--ink); font: 1rem/1.55 Aptos, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+nav, main { width: min(92%, 920px); margin: auto; }
+nav { display: flex; gap: 1.4rem; align-items: center; padding: 1.4rem 0; color: #eeeafa; font-weight: 600; font-size: .94rem; }
+a { color: inherit; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+nav a:first-child { margin-right: auto; }
+nav a:nth-child(2) { color: #d1fa86; }
+section { background: white; border-radius: 1rem; margin-bottom: 2rem; padding: clamp(1.25rem, 6vw, 4rem); }
+header { background: url(mark.svg) right top / 4rem no-repeat; }
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-weight: 900; font-size: clamp(2rem, 6.6vw, 4.3rem); line-height: 1.06; letter-spacing: -.055em; padding-right: 1.15em; }
+h1 span, .contacts strong, h3 b { color: var(--purple); }
+.headline { margin: .45rem 0 1.2rem; color: var(--ink); font-weight: 650; font-size: 1.25rem; }
+.contacts { display: grid; grid-template-columns: 1fr 1fr; gap: .25em 1em; font-size: .93rem; }
+.contacts p { display: grid; grid-template-columns: 5em 1fr; margin: 0; }
+.contacts a { overflow-wrap: anywhere; text-decoration-color: var(--rule); }
+.contacts a:hover { color: var(--purple); text-decoration-color: currentColor; }
+h2 { display: flex; align-items: center; gap: .8em; font-size: .85rem; color: var(--purple); letter-spacing: .09em; margin: 2rem 0 .9rem; }
+h2::before { content: ""; width: 1.15em; border-top: .23em solid; }
+h2::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+h3 { font-size: 1.17rem; letter-spacing: -.02em; line-height: 1.35; }
+section > h3, .degree { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: .15em 1em; }
+section > h3, ul { position: relative; margin-left: .35rem; padding-left: 1.3rem; }
+section > h3::before { content: ""; position: absolute; left: -.32rem; top: .45em; z-index: 1; width: .64rem; height: .64rem; background: white; border: 2px solid var(--purple); box-sizing: border-box; border-radius: 50%; }
+section > h3:first-of-type::before { background: var(--purple); }
+section > h3:not(:last-of-type)::after, ul:not(:last-of-type)::after { content: ""; position: absolute; left: 0; top: .5em; bottom: -1em; border-left: 1px solid var(--rule); }
+ul:not(:last-of-type)::after { top: 0; }
+.dates { color: var(--muted); font-size: .9em; font-weight: 600; white-space: nowrap; }
+.award { color: #765007; background: #fff0c2; padding: .1em .28em; border-radius: .2em; white-space: nowrap; }
+ul { padding-top: .55em; padding-left: 2.5rem; }
+ul:not(:last-of-type) { padding-bottom: 1.45em; }
+li::marker { color: var(--purple); }
+p + p, li + li { margin-top: .45rem; }
+li, p { color: #33394e; text-wrap: pretty; }
+strong { color: var(--ink); }
+.folio { font-weight: 600; color: var(--muted); }
+.folio strong { font-size: 1.18em; letter-spacing: -.025em; }
+article { padding-left: 1rem; margin-top: 1.35rem; }
+article h3 { border-left: .2rem solid var(--purple); margin-left: -1rem; padding-left: .8rem; }
+article h3 + p { color: var(--purple); font-size: .9rem; font-weight: 600; }
+@media screen and (max-width: 805px) {
+  .contacts { grid-template-columns: 1fr; }
+  header { background-size: 2.7rem; }
+}
+@media screen and (max-width: 520px) {
+  nav { gap: .8rem; font-size: .83rem; flex-wrap: wrap; }
+  header { background-size: 2rem; }
+  .contacts p { display: block; }
+  .headline { font-size: 1rem; }
+  section > h3, article { font-size: 1rem; }
+  ul { padding-left: 2rem; }
+  h2 { letter-spacing: .04em; font-size: .8rem; }
+}
+@page { size: A4; margin: 12mm 15mm; }
+@media print {
+  body { background: white; font: 10.5pt/1.32 Aptos, Arial, sans-serif; print-color-adjust: exact; }
+  nav { display: none; }
+  main { width: 100%; }
+  section { margin: 0; padding: 0; background: white; }
+  header { background-size: 39pt; }
+  ul { padding-top: 4pt; }
+  ul:not(:last-of-type) { padding-bottom: 9pt; }
+  article { margin-top: 10pt; }
+  section + section { break-before: page; }
+  h1 { font-size: 32pt; }
+  .headline { font-size: 13pt; margin: 4pt 0 8pt; }
+  .contacts, article h3 + p { font-size: 9.5pt; }
+  h2 { font-size: 10pt; margin: 11pt 0 6pt; }
+  h3 { font-size: 11.5pt; }
+  li + li, p + p { margin-top: 4pt; }
+  a { text-decoration: none; }
+}

@@ -1,1242 +1,535 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Koppula Vamshi — Analytics Engineer & Data Product Owner</title>
-    <meta name="description" content="Analytics Engineer & Data Product Owner at PhonePe. Data layer, ETL pipelines, and automation infrastructure for People Tech products.">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        :root {
-            --dark: #060611;
-            --dark-2: #0c0c1d;
-            --dark-3: #13132b;
-            --dark-4: #1e1e3f;
-            --text: #e2e8f0;
-            --text-sec: #94a3b8;
-            --text-muted: #64748b;
-            --accent: #0ea5e9;
-            --accent-2: #06b6d4;
-            --accent-glow: rgba(14, 165, 233, 0.2);
-            --gold: #f59e0b;
-            --purple: #a78bfa;
-            --green: #34d399;
-            --pink: #f472b6;
-            --border: rgba(255,255,255,0.06);
-            --glass: rgba(255,255,255,0.02);
-            --glass-2: rgba(255,255,255,0.04);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Outfit', sans-serif;
-            background: var(--dark);
-            color: var(--text);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        .mono { font-family: 'JetBrains Mono', monospace; }
-
-        a { color: var(--accent); text-decoration: none; transition: all 0.3s; }
-        a:hover { color: var(--accent-2); }
-
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-
-        /* ==================== ANIMATED GRID BG ==================== */
-        .grid-bg {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            z-index: 0;
-            pointer-events: none;
-            background-image:
-                linear-gradient(rgba(14, 165, 233, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(14, 165, 233, 0.03) 1px, transparent 1px);
-            background-size: 60px 60px;
-        }
-
-        .grid-bg::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: radial-gradient(ellipse at 50% 0%, rgba(14,165,233,0.08) 0%, transparent 60%);
-        }
-
-        /* ==================== NAV ==================== */
-        nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 1000;
-            padding: 14px 0;
-            background: rgba(6, 6, 17, 0.85);
-            backdrop-filter: blur(20px) saturate(180%);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .nav-logo {
-            font-size: 20px;
-            font-weight: 900;
-            color: var(--text);
-            letter-spacing: -1px;
-            position: relative;
-        }
-
-        .nav-logo span { color: var(--accent); }
-        .nav-logo::after {
-            content: '_';
-            color: var(--accent);
-            animation: blink 1s infinite;
-        }
-
-        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
-
-        .nav-links { display: flex; gap: 28px; list-style: none; }
-        .nav-links a {
-            color: var(--text-muted);
-            font-size: 13px;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-            transition: all 0.3s;
-            position: relative;
-        }
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px; left: 0;
-            width: 0; height: 2px;
-            background: var(--accent);
-            transition: width 0.3s;
-        }
-        .nav-links a:hover { color: var(--accent); }
-        .nav-links a:hover::after { width: 100%; }
-
-        .nav-resume {
-            padding: 8px 16px;
-            background: linear-gradient(135deg, var(--accent), var(--purple));
-            border-radius: 6px;
-            color: white !important;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .nav-resume::after { display: none; }
-        .nav-resume:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
-            color: white !important;
-        }
-
-        /* ==================== HERO ==================== */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            padding-top: 80px;
-        }
-
-        .hero-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.6;
-            animation: orb-float 12s ease-in-out infinite;
-        }
-
-        .hero-orb-1 {
-            width: 500px; height: 500px;
-            top: -100px; right: -100px;
-            background: radial-gradient(circle, rgba(14, 165, 233, 0.15), transparent 70%);
-        }
-
-        .hero-orb-2 {
-            width: 400px; height: 400px;
-            bottom: -50px; left: -150px;
-            background: radial-gradient(circle, rgba(167, 139, 250, 0.12), transparent 70%);
-            animation-delay: -4s;
-        }
-
-        .hero-orb-3 {
-            width: 300px; height: 300px;
-            top: 40%; left: 50%;
-            background: radial-gradient(circle, rgba(52, 211, 153, 0.06), transparent 70%);
-            animation-delay: -8s;
-        }
-
-        @keyframes orb-float {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(30px, -20px) scale(1.05); }
-            66% { transform: translate(-20px, 15px) scale(0.95); }
-        }
-
-        .hero-content { position: relative; z-index: 2; }
-
-        .hero-terminal {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 16px;
-            background: var(--dark-3);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            margin-bottom: 24px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 13px;
-        }
-
-        .hero-terminal .prompt { color: var(--green); }
-        .hero-terminal .cmd { color: var(--text-sec); }
-        .hero-terminal .cursor {
-            display: inline-block;
-            width: 8px; height: 16px;
-            background: var(--accent);
-            animation: blink 1s infinite;
-            margin-left: 2px;
-        }
-
-        .hero h1 {
-            font-size: clamp(44px, 7vw, 72px);
-            font-weight: 900;
-            line-height: 1.05;
-            letter-spacing: -3px;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 .line-1 { color: var(--text); }
-        .hero h1 .gradient {
-            background: linear-gradient(135deg, var(--accent) 0%, var(--purple) 50%, var(--pink) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-sub {
-            font-size: 18px;
-            color: var(--text-sec);
-            max-width: 580px;
-            line-height: 1.7;
-            margin-bottom: 36px;
-        }
-
-        .hero-sub .highlight {
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 28px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn-glow {
-            background: linear-gradient(135deg, var(--accent), #6366f1);
-            color: white;
-            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
-        }
-
-        .btn-glow::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .btn-glow:hover::before { left: 100%; }
-        .btn-glow:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(14, 165, 233, 0.5);
-            color: white;
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--text);
-            border: 1px solid var(--border);
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            transform: translateY(-3px);
-            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.15);
-        }
-
-        .btn-download {
-            background: linear-gradient(135deg, var(--gold), #d97706);
-            color: white;
-            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
-        }
-
-        .btn-download:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.5);
-            color: white;
-        }
-
-        /* ==================== METRICS STRIP ==================== */
-        .metrics {
-            padding: 50px 0;
-            position: relative;
-            z-index: 2;
-        }
-
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-        }
-
-        .metric-card {
-            text-align: center;
-            padding: 32px 16px;
-            background: var(--dark-2);
-            transition: all 0.4s;
-            position: relative;
-        }
-
-        .metric-card::after {
-            content: '';
-            position: absolute;
-            bottom: 0; left: 50%;
-            transform: translateX(-50%);
-            width: 0; height: 2px;
-            background: var(--accent);
-            transition: width 0.4s;
-        }
-
-        .metric-card:hover::after { width: 60%; }
-        .metric-card:hover { background: var(--dark-3); }
-
-        .metric-value {
-            font-size: 42px;
-            font-weight: 900;
-            line-height: 1;
-            background: linear-gradient(135deg, var(--accent), var(--purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .metric-label {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 8px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* ==================== ABOUT ==================== */
-        .about { padding: 100px 0; position: relative; z-index: 2; }
-
-        .section-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--accent);
-            margin-bottom: 16px;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .section-eyebrow::before {
-            content: '//';
-            color: var(--text-muted);
-        }
-
-        .section-title {
-            font-size: 36px;
-            font-weight: 800;
-            margin-bottom: 24px;
-            letter-spacing: -1px;
-            line-height: 1.2;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            align-items: start;
-        }
-
-        .about-text {
-            font-size: 16px;
-            color: var(--text-sec);
-            line-height: 1.9;
-        }
-
-        .about-text strong { color: var(--text); font-weight: 600; }
-
-        .about-code {
-            background: var(--dark-2);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .about-code-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 16px;
-            background: var(--dark-3);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .about-code-header .dot {
-            width: 10px; height: 10px;
-            border-radius: 50%;
-        }
-
-        .about-code-header .dot:nth-child(1) { background: #ff5f57; }
-        .about-code-header .dot:nth-child(2) { background: #ffbd2e; }
-        .about-code-header .dot:nth-child(3) { background: #28c840; }
-
-        .about-code-header span {
-            margin-left: auto;
-            font-size: 11px;
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .about-code-body {
-            padding: 20px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            line-height: 2;
-            color: var(--text-sec);
-        }
-
-        .about-code-body .key { color: var(--purple); }
-        .about-code-body .str { color: var(--green); }
-        .about-code-body .num { color: var(--gold); }
-        .about-code-body .comment { color: var(--text-muted); font-style: italic; }
-
-        /* ==================== SYSTEMS ==================== */
-        .systems { padding: 100px 0; position: relative; z-index: 2; }
-
-        .systems-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 16px;
-            margin-top: 36px;
-        }
-
-        .system-card {
-            padding: 28px;
-            background: var(--dark-2);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .system-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 2px;
-            background: linear-gradient(to right, var(--accent), var(--purple), var(--pink));
-            opacity: 0;
-            transition: opacity 0.4s;
-        }
-
-        .system-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 14px;
-            padding: 1px;
-            background: linear-gradient(135deg, rgba(14,165,233,0.3), rgba(167,139,250,0.1), transparent);
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0;
-            transition: opacity 0.4s;
-        }
-
-        .system-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px rgba(14,165,233,0.05);
-        }
-
-        .system-card:hover::before,
-        .system-card:hover::after { opacity: 1; }
-
-        .system-icon {
-            width: 40px; height: 40px;
-            border-radius: 10px;
-            display: flex; align-items: center; justify-content: center;
-            margin-bottom: 16px;
-            font-size: 18px;
-            background: linear-gradient(135deg, var(--accent-glow), rgba(167,139,250,0.1));
-            border: 1px solid rgba(14,165,233,0.2);
-            color: var(--accent);
-        }
-
-        .system-card h3 {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: var(--text);
-        }
-
-        .system-card p {
-            font-size: 13px;
-            color: var(--text-muted);
-            line-height: 1.7;
-            margin-bottom: 14px;
-        }
-
-        .system-tech { display: flex; flex-wrap: wrap; gap: 6px; }
-
-        .tech-tag {
-            font-size: 10px;
-            padding: 4px 10px;
-            background: var(--dark-3);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            color: var(--accent);
-            font-weight: 600;
-            font-family: 'JetBrains Mono', monospace;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-        }
-
-        /* ==================== EXPERIENCE ==================== */
-        .experience { padding: 100px 0; position: relative; z-index: 2; }
-
-        .timeline { margin-top: 36px; position: relative; padding-left: 36px; }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 10px; top: 0; bottom: 0;
-            width: 2px;
-            background: linear-gradient(to bottom, var(--accent), var(--purple), var(--dark-4));
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 32px;
-            padding: 28px;
-            background: var(--dark-2);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            transition: all 0.3s;
-        }
-
-        .timeline-item:hover {
-            border-color: rgba(14,165,233,0.2);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -31px; top: 32px;
-            width: 14px; height: 14px;
-            background: var(--dark);
-            border: 3px solid var(--accent);
-            border-radius: 50%;
-        }
-
-        .timeline-item.current::before {
-            background: var(--accent);
-            box-shadow: 0 0 0 5px var(--accent-glow), 0 0 20px var(--accent);
-        }
-
-        .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
-
-        .timeline-role {
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--text);
-        }
-
-        .timeline-badge {
-            font-size: 10px;
-            padding: 4px 10px;
-            background: rgba(14,165,233,0.1);
-            border: 1px solid rgba(14,165,233,0.3);
-            border-radius: 4px;
-            color: var(--accent);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .timeline-company {
-            font-size: 14px;
-            color: var(--accent);
-            font-weight: 600;
-            margin-top: 4px;
-        }
-
-        .timeline-date {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 4px;
-            margin-bottom: 12px;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .timeline-desc {
-            font-size: 14px;
-            color: var(--text-sec);
-            line-height: 1.7;
-        }
-
-        /* ==================== SKILLS ==================== */
-        .skills { padding: 100px 0; position: relative; z-index: 2; }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-top: 36px;
-        }
-
-        .skill-category {
-            padding: 24px;
-            background: var(--dark-2);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            transition: all 0.3s;
-        }
-
-        .skill-category:hover {
-            border-color: rgba(14,165,233,0.2);
-            transform: translateY(-3px);
-        }
-
-        .skill-category h4 {
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--accent);
-            margin-bottom: 16px;
-            font-weight: 700;
-            font-family: 'JetBrains Mono', monospace;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .skill-category h4 i {
-            font-size: 14px;
-            opacity: 0.7;
-        }
-
-        .skill-list { display: flex; flex-direction: column; gap: 10px; }
-
-        .skill-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 13px;
-            color: var(--text-sec);
-        }
-
-        .skill-item .name { display: flex; align-items: center; gap: 8px; }
-
-        .skill-bar {
-            width: 60px; height: 4px;
-            background: var(--dark-4);
-            border-radius: 2px;
-            overflow: hidden;
-        }
-
-        .skill-bar-fill {
-            height: 100%;
-            border-radius: 2px;
-            background: linear-gradient(to right, var(--accent), var(--purple));
-            transition: width 1s ease;
-        }
-
-        .skill-bar-fill.expert { width: 95%; }
-        .skill-bar-fill.advanced { width: 80%; }
-        .skill-bar-fill.proficient { width: 65%; }
-
-        /* ==================== EDUCATION ==================== */
-        .education { padding: 100px 0; position: relative; z-index: 2; }
-
-        .edu-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 36px;
-        }
-
-        .edu-card {
-            padding: 28px;
-            background: var(--dark-2);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .edu-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 4px; height: 100%;
-            background: linear-gradient(to bottom, var(--accent), var(--purple));
-        }
-
-        .edu-card h3 { font-size: 17px; font-weight: 700; color: var(--text); }
-        .edu-card .school { font-size: 14px; color: var(--text-sec); margin-top: 6px; }
-        .edu-card .year { font-size: 12px; color: var(--text-muted); margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
-
-        .gold-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 12px;
-            padding: 6px 14px;
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.08));
-            border: 1px solid rgba(245, 158, 11, 0.4);
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--gold);
-            animation: gold-glow 3s ease-in-out infinite;
-        }
-
-        @keyframes gold-glow {
-            0%, 100% { box-shadow: 0 0 10px rgba(245, 158, 11, 0.1); }
-            50% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.2); }
-        }
-
-        /* ==================== CONTACT ==================== */
-        .contact { padding: 100px 0; text-align: center; position: relative; z-index: 2; }
-
-        .contact .section-title {
-            font-size: 42px;
-        }
-
-        .contact-sub {
-            color: var(--text-sec);
-            font-size: 16px;
-            margin-bottom: 36px;
-        }
-
-        .contact-links {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .contact-card {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 16px 24px;
-            background: var(--dark-2);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            transition: all 0.4s;
-            color: var(--text-sec);
-            font-size: 14px;
-        }
-
-        .contact-card:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(14, 165, 233, 0.15);
-        }
-
-        .contact-card i { font-size: 18px; color: var(--accent); }
-
-        /* ==================== FOOTER ==================== */
-        footer {
-            padding: 30px 0;
-            text-align: center;
-            border-top: 1px solid var(--border);
-            position: relative;
-            z-index: 2;
-        }
-
-        .footer-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-
-        .footer-tech {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            color: var(--text-muted);
-        }
-
-        .footer-tech span { color: var(--accent); }
-
-        /* ==================== SCROLL ANIMATIONS ==================== */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ==================== RESPONSIVE ==================== */
-        @media (max-width: 768px) {
-            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-            .systems-grid { grid-template-columns: 1fr; }
-            .edu-grid { grid-template-columns: 1fr; }
-            .about-grid { grid-template-columns: 1fr; }
-            .skills-grid { grid-template-columns: 1fr 1fr; }
-            .nav-links { display: none; }
-            .hero h1 { font-size: 36px; letter-spacing: -1px; }
-            .timeline { padding-left: 28px; }
-            .contact .section-title { font-size: 28px; }
-        }
-
-        @media (max-width: 480px) {
-            .skills-grid { grid-template-columns: 1fr; }
-            .hero-buttons { flex-direction: column; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koppula Vamshi | HR Products, Automation &amp; Analytics Engineering</title>
+  <meta name="description" content="Koppula Vamshi, Product Data Specialist at PhonePe. Explore my work in analytics engineering, HR database operations, performance review configuration and workflow automation.">
+  <meta name="theme-color" content="#151323">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="examples.js" defer></script>
 </head>
-<body>
-    <!-- ANIMATED GRID BACKGROUND -->
-    <div class="grid-bg"></div>
-
-    <!-- NAV -->
-    <nav>
-        <div class="nav-inner">
-            <div class="nav-logo">K<span>V</span></div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#systems">Systems</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="Koppula_Vamshi_Resume.pdf" download class="nav-resume"><i class="fas fa-download"></i> Resume</a></li>
-            </ul>
-        </div>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap">
+    <a class="brand" href="#top"><span>KV</span> Koppula Vamshi</a>
+    <nav aria-label="Main">
+      <a href="#work">Products</a>
+      <a href="#automations">Automation</a>
+      <a href="#experience">Experience</a>
+      <a href="#resumes">Resumes</a>
+      <a href="#contact">Contact</a>
     </nav>
-
-    <!-- HERO -->
-    <section class="hero">
-        <div class="hero-orb hero-orb-1"></div>
-        <div class="hero-orb hero-orb-2"></div>
-        <div class="hero-orb hero-orb-3"></div>
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-terminal">
-                    <span class="prompt">$</span>
-                    <span class="cmd">whoami --role</span>
-                    <span class="cursor"></span>
-                </div>
-                <h1>
-                    <span class="line-1">Analytics Engineer</span><br>
-                    <span class="gradient">& Data Product Owner</span>
-                </h1>
-                <p class="hero-sub">
-                    I own the data layer, pipelines, and automation infrastructure behind PhonePe's <span class="highlight">People Tech products</span> — building everything from ETL systems to production-grade workflows.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#systems" class="btn btn-glow"><i class="fas fa-cube"></i> Explore Systems</a>
-                    <a href="Koppula_Vamshi_Resume.pdf" download class="btn btn-download"><i class="fas fa-download"></i> Download Resume</a>
-                    <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact</a>
-                </div>
-            </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="intro">
+      <div>
+        <p class="label location">Product Data Specialist &nbsp;/&nbsp; PhonePe</p>
+        <h1 id="intro">Koppula<br>Vamshi<span>.</span></h1>
+        <p class="role">Analytics engineering &amp; HR automation</p>
+        <p class="lead">My path into <strong>analytics engineering</strong> started with Power BI dashboards for recruiters at PhonePe. Today I manage HR data infrastructure across <strong>SAP HANA Cloud, MySQL and PostgreSQL</strong>. I design SQL models, build Python ETL pipelines and automate hiring, onboarding, performance reviews and workforce planning with n8n.</p>
+        <div class="actions">
+          <a class="button" href="#work">Explore HR products <span aria-hidden="true">&darr;</span></a>
+          <a class="button secondary" href="resumes/Koppula_Vamshi_Data_Products.pdf" download>Resume (PDF) <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
         </div>
+        <div class="highlights">
+          <a class="medal" href="#education"><span aria-hidden="true">&#9733;</span> MBA Gold Medalist</a>
+          <a href="#skills">Technical skills &darr;</a>
+        </div>
+      </div>
+      <section class="engine" aria-label="HR product workflow simulations" hidden>
+        <div class="engine-head">
+          <span>Workflow studio</span>
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <small>Simulation</small>
+        </div>
+        <div class="products" role="group" aria-label="Select a product">
+          <button type="button" data-product="planning" aria-pressed="true">HeadcountPro</button>
+          <button type="button" data-product="onboarding" aria-pressed="false">Team Pulse</button>
+          <button type="button" data-product="reviews" aria-pressed="false">Performance Central</button>
+          <button type="button" data-product="recruiting" aria-pressed="false">Voice bot</button>
+          <button type="button" data-product="documents" aria-pressed="false">HR letters</button>
+        </div>
+        <div class="scenario">
+          <h2></h2>
+          <div class="choices" role="group" aria-label="Select a workflow"></div>
+          <ol class="nodes">
+            <li><span>01</span><div><small></small><strong></strong></div></li>
+            <li><span>02</span><div><small></small><strong></strong></div></li>
+            <li><span>03</span><div><small></small><strong></strong></div></li>
+          </ol>
+        </div>
+        <div class="engine-foot">
+          <button type="button" id="replay">&#8635; Replay flow</button>
+          <a id="product-link" href="#planning">See my contribution &darr;</a>
+        </div>
+        <span class="sr-only" role="status"></span>
+      </section>
+      <div class="fallback">
+        <a href="#recruiting">Voice bot automation &darr;</a>
+        <a href="#onboarding">Team Pulse &darr;</a>
+        <a href="#planning">HeadcountPro &darr;</a>
+        <a href="#reviews">Performance Central &darr;</a>
+        <a href="#documents">HR letter automation &darr;</a>
+      </div>
+    </section>
+    <aside class="path" aria-label="Career progression at PhonePe">
+        <ol>
+          <li><a href="#intern"><small>Oct 2023 &middot; Intern</small>
+            <strong>Business intelligence</strong>Power BI dashboards &amp; SQL views</a></li>
+          <li><a href="#analyst"><small>Jul 2024 &middot; Data Analyst</small>
+            <strong>Data infrastructure</strong>Python pipelines &amp; SAP HANA operations</a></li>
+          <li><a href="#specialist"><small>Oct 2025 &middot; Product Data Specialist</small>
+            <strong>HR products &amp; automation</strong>Planning models &amp; event-driven workflows</a></li>
+        </ol>
+    </aside>
+
+    <section class="block" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <div><p class="label">01 / PhonePe &middot; People Tech</p>
+          <h2 id="work-title">HR products I work on.</h2></div>
+        <p>I own data models, business rules and production workflows within these products. I work with HR, Finance, engineers and vendors to check that what people see in the application matches the underlying records.</p>
+      </div>
+      <div class="project-links" aria-label="Product index" role="group">
+        <a href="#onboarding">Team Pulse</a>
+        <a href="#planning">HeadcountPro</a>
+        <a href="#reviews">Performance Central</a>
+        <a href="#recruiting">Voice bot automation</a>
+        <a href="#documents">HR letters</a>
+        <a href="#governance">Board Evaluation</a>
+        <a href="#positions">Position management</a>
+      </div>
+      <article class="project" id="onboarding">
+        <div>
+          <p class="label">01 &nbsp; / &nbsp; Manager effectiveness</p>
+          <h3>Team Pulse</h3>
+          <h4>From an employee&rsquo;s first week to monthly 1:1s.</h4>
+          <p>Managers needed to know which onboarding steps and conversations were due across their teams. HR needed to see where follow-up was falling behind, even when reporting lines changed.</p>
+          <p>I built the daily feeds that match hires to managers and trigger welcome emails, team introductions and check-ins. I connected onboarding and monthly 1:1 actions to Power BI reporting and automated manager emails in n8n.</p>
+          <p class="outcome"><strong>What changed</strong> Managers could see which onboarding steps and 1:1s were overdue across their teams and follow up without counting work that wasn&rsquo;t due yet as late.</p>
+        </div>
+        <div class="flow" role="group" aria-label="Team Pulse onboarding and manager workflows">
+          <p class="label">Manager workflows <span>01 &mdash; 04</span></p>
+          <details name="manager-flow" open>
+            <summary>Automated employee onboarding</summary>
+            <p>I matched offers to employee records, excluded withdrawn hires and kept assignments current when a manager or position changed. When I added the team introduction email, I updated the tracker and tested the journey end to end. Missing email addresses still required manual follow-up.</p>
+          </details>
+          <details name="manager-flow">
+            <summary>Detect a new manager</summary>
+            <p>My Python job compares yesterday&rsquo;s workforce with today&rsquo;s, applies eligibility rules and checks enrollment history. I added failure handling for interruptions in the source feed.</p>
+          </details>
+          <details name="manager-flow">
+            <summary>Survey milestones and completion</summary>
+            <p>I defined survey eligibility and tested reminders at onboarding milestones. I compared completion before and after reminder changes and separated overdue actions from those not yet due.</p>
+          </details>
+          <details name="manager-flow">
+            <summary>Monthly 1:1s and manager emails</summary>
+            <p>I triggered conversations for eligible teams and built an n8n workflow for mid-month and month-end updates. It calculates completion across the reporting hierarchy, adjusts the email to the results, attaches Excel detail and checks a send log to prevent duplicates.</p>
+          </details>
+          <p class="stack">Python &middot; MySQL &middot; n8n &middot; Power BI &middot; Excel</p>
+        </div>
+      </article>
+      <article class="project" id="planning">
+        <div>
+          <p class="label">02 &nbsp; / &nbsp; Workforce planning &middot; AOP</p>
+          <h3>HeadcountPro</h3>
+          <h4>One workforce budget across teams and approval stages.</h4>
+          <p>HR and Finance needed to reconcile approved headcount, actual staffing and planned costs. Different employee groups used different sources, and vacant roles had no payroll record.</p>
+          <p>I built the Python pipelines, employee and position models, and cost rules behind the planning views. I also automated approval emails in n8n for new positions and backfills.</p>
+          <p class="outcome"><strong>What changed</strong> HR and Finance gained a consolidated view of staffing, vacancies and planned costs. Planners could trace budget totals to individual positions and see where approvals were pending.</p>
+          <a class="link" href="#history">Try the snapshot example &darr;</a>
+        </div>
+        <div class="flow" role="group" aria-label="HeadcountPro planning model">
+          <p class="label">Planning model <span>01 &mdash; 04</span></p>
+          <details name="planning-flow">
+            <summary>Multiple sources, one plan</summary>
+            <p>I combined SAP HANA feeds, position records and planning spreadsheets in Python. Daily jobs refreshed actual staffing, position hierarchies and manager mappings. I reconciled monthly files separately for groups that still supplied them manually.</p>
+          </details>
+          <details name="planning-flow">
+            <summary>Position costs and budget totals</summary>
+            <p>I used actual costs for filled roles and hiring estimates for vacancies, with fallbacks for missing inputs. I kept open positions under the right manager and checked team totals against the dashboard, planner and approver views.</p>
+          </details>
+          <details name="planning-flow" open>
+            <summary>Stage-by-stage approval emails</summary>
+            <p>My n8n workflow reads the request stage and emails the relevant approvers. It reminds pending reviewers, updates the planner after decisions and handles rejection and withdrawal separately. A send check prevents repeat emails.</p>
+          </details>
+          <details name="planning-flow">
+            <summary>Request tracking and write-backs</summary>
+            <p>I automated request summaries by reporting group and across the organization, including a version without cost details. I also batched position updates back to SAP SuccessFactors when larger runs hit processing limits.</p>
+          </details>
+          <p class="stack">Python &middot; SAP HANA &middot; MySQL &middot; n8n</p>
+        </div>
+      </article>
+      <article class="project" id="reviews">
+        <div>
+          <p class="label">03 &nbsp; / &nbsp; Review administration &amp; automation</p>
+          <h3>Performance Central</h3>
+          <h4>From review cycle setup to final ratings.</h4>
+          <p>Different teams needed different goals, competencies and reports. Before a review opened, the right forms had to reach the right managers. During calibration, panels needed current ratings.</p>
+          <p>I prepared cycle data, configured reports and calibration views in the admin console, and checked form assignments and access at launch. I also built the n8n workflows behind employee review packets and live calibration reports.</p>
+          <p class="outcome"><strong>What changed</strong> Reviewers could read goals, feedback and prior ratings together in a restricted packet. Panels could compare changes during a session and retain the final decisions.</p>
+        </div>
+        <div class="flow" role="group" aria-label="Performance Central review workflow">
+          <p class="label">Review cycle <span>01 &mdash; 05</span></p>
+          <details name="review-flow">
+            <summary>Prepare the review cycle</summary>
+            <p>I prepared competency libraries and target ratings, mapped goals to participants and cycles, and wrote PostgreSQL queries to prefill selected responses from the previous cycle.</p>
+          </details>
+          <details name="review-flow" open>
+            <summary>Configure reports and access</summary>
+            <p>In Performance Central&rsquo;s admin console, I selected and ordered report columns and calibration metrics for different roles. I identified gaps, added missing report fields and enabled access for reviewers and HR partners.</p>
+          </details>
+          <details name="review-flow">
+            <summary>Check forms and manager assignments</summary>
+            <p>I verified feedback events and default form assignments at launch. When managers couldn&rsquo;t see direct reports, I reconciled records across SAP HANA, MySQL and PostgreSQL and traced the issue to a failed scheduler.</p>
+          </details>
+          <details name="review-flow">
+            <summary>Automate restricted review packets</summary>
+            <p>My n8n workflow populates a Google Sheets template, integrates AI-generated summaries and grants reviewer access. Webhooks refresh individual packets. After bulk runs failed, I added batching, retries and alerts and verified a complete overnight refresh.</p>
+          </details>
+          <details name="review-flow">
+            <summary>Live calibration &amp; final ratings</summary>
+            <p>I defined which rating takes priority when several exist. The session sheet refreshes during the discussion and captures closing ratings. I also uploaded the final calibrated ratings to Performance Central.</p>
+          </details>
+          <p class="stack">PostgreSQL &middot; MySQL &middot; n8n &middot; Google Sheets</p>
+        </div>
+      </article>
+      <div class="more">
+        <article id="governance">
+          <p class="label">04 / Leadership reporting</p>
+          <h3>Board Evaluation</h3>
+          <p>I set up the evaluation database and automated participant and question-level reporting so administrators could see progress and identify unanswered questions.</p>
+          <details>
+            <summary>Validation and reporting</summary>
+            <p>I tested the journey from login through saving and submitting responses. My n8n workflow queried the database, calculated completion measures and refreshed a reporting workbook through the Google Sheets API.</p>
+          </details>
+          <p class="stack">SQL &middot; n8n &middot; Google Sheets API</p>
+        </article>
+        <article id="positions">
+          <p class="label">05 / Hiring operations</p>
+          <h3>Position management</h3>
+          <p>I supported the pipelines behind the position application and automated the update of a hiring tracker from position and requisition data.</p>
+          <details>
+            <summary>Matching and recovery</summary>
+            <p>I reviewed how requisitions mapped to positions, updated the relevant status in Google Sheets and monitored the feeds. When a job failed, alerts let me investigate and coordinate recovery.</p>
+          </details>
+          <p class="stack">SQL &middot; Google Sheets &middot; Pipeline monitoring</p>
+        </article>
+      </div>
+    </section>
+    <section class="block" id="automations" aria-labelledby="automation-title">
+      <div class="section-head">
+        <div><p class="label">02 / Automation &amp; analytics</p>
+          <h2 id="automation-title">Voice bot automation.</h2></div>
+        <p>I started by showing recruiters where applications were waiting. Later I built and deployed the workflow around voice interviews, from a walk-in registration to the hiring manager&rsquo;s scorecard. Try both sides of that journey below.</p>
+      </div>
+      <section id="examples" class="studio" aria-label="Interactive recruiting examples" hidden>
+        <div class="toolbar">
+          <div class="switch" role="group" aria-label="Recruiting example">
+            <button type="button" data-view="automation" aria-controls="automation" aria-pressed="true">Automation</button>
+            <button type="button" data-view="dashboard" aria-controls="dashboard" aria-pressed="false">Dashboard</button>
+          </div>
+          <p class="label">Interactive demo &middot; Fictional data</p>
+        </div>
+        <div id="dashboard" hidden>
+          <div class="studio-heading">
+            <h3>Where are applicants waiting?</h3>
+            <div class="switch" role="group" aria-label="Reporting date">
+              <button type="button" data-day="12" aria-pressed="true">12 Apr</button>
+              <button type="button" data-day="15" aria-pressed="false">15 Apr</button>
+            </div>
+          </div>
+          <div class="panels">
+            <div>
+              <p class="label">Applications that reached each stage</p>
+              <div id="funnel"></div>
+            </div>
+            <div>
+              <p class="label">Time in interview stage</p>
+              <div id="waiting"></div>
+              <p id="insight" role="status"></p>
+            </div>
+          </div>
+          <div class="studio-note">
+            <p>In my recruiting reports, I used the stage exit date for completed interviews and the reporting date for open ones. Switch dates to see which clocks stop.</p>
+            <a href="#reporting">My Power BI work &darr;</a>
+          </div>
+        </div>
+        <div id="automation">
+          <div class="studio-heading">
+            <h3>Two calls. One scorecard.</h3>
+            <button type="button" id="reset">Reset example &#8634;</button>
+          </div>
+          <ol class="route" aria-label="Simulated interview workflow">
+            <li><small>01 / Sheets</small><strong>Registration</strong><span>Invitation sent</span></li>
+            <li><small>02 / MySQL</small><strong>Match call</strong><span></span></li>
+            <li><small>03 / n8n</small><strong>Check result</strong><span></span></li>
+            <li><small>04 / WhatsApp</small><strong>Manager PDF</strong><span></span></li>
+          </ol>
+          <div class="run">
+            <p id="trace" role="status"></p>
+            <button type="button" id="advance"></button>
+          </div>
+          <div class="studio-note">
+            <p>I wrote the matching and retry rules in MySQL and connected the steps in n8n. This local simulation never sends messages.</p>
+            <a href="#recruiting">Workflow details &darr;</a>
+          </div>
+        </div>
+      </section>
+      <div class="cases">
+        <article class="project" id="recruiting">
+          <div>
+            <p class="label">06 &nbsp; / &nbsp; Voice bot &middot; Recruiting</p>
+            <h3>A second call shouldn&rsquo;t mean a second scorecard.</h3>
+            <p>A candidate could register once but call several times. The workflow needed to allow another attempt without sending the same result to the hiring manager twice.</p>
+            <p>I wrote MySQL procedures to match calls to walk-in registrations. I used n8n to automate WhatsApp invitations, process voice bot results and send PDF scorecards. I piloted the workflow with recruiters before deployment.</p>
+            <p class="outcome"><strong>What changed</strong> Recruiters could trace each registration through invitation, interview and scorecard delivery. Candidates could retry without sending the manager a duplicate scorecard.</p>
+          </div>
+          <div class="flow" role="group" aria-label="Interview and scorecard data flow">
+            <p class="label">Interview workflow <span>01 &mdash; 04</span></p>
+            <details name="hiring-flow">
+              <summary>Registration &amp; invitation</summary>
+              <p>I connected Google Sheets registrations to MySQL and automated the WhatsApp invitation for eligible candidates. I recorded when the invitation went out.</p>
+            </details>
+            <details name="hiring-flow" open>
+              <summary>Match calls and handle retries</summary>
+              <p>My stored procedures match calls to the right registration and check whether another attempt is still valid. A repeat event does not create a second delivery.</p>
+            </details>
+            <details name="hiring-flow">
+              <summary>Generate the PDF scorecard</summary>
+              <p>For qualifying calls, the workflow takes the interview result, generates a PDF and routes it to the relevant hiring manager.</p>
+            </details>
+            <details name="hiring-flow">
+              <summary>Record delivery status</summary>
+              <p>I reserved a unique notification ID for each qualifying scorecard. I logged timestamps and messaging-service acceptance separately for the invitation and the manager&rsquo;s PDF, so the tracker showed which step had succeeded.</p>
+            </details>
+            <p class="stack">MySQL &middot; n8n &middot; Google Sheets &middot; WhatsApp</p>
+          </div>
+        </article>
+      </div>
+      <h3 class="more-title" id="more">More product and platform work</h3>
+      <div class="more">
+        <article id="reporting">
+          <p class="label">Business intelligence</p>
+          <h3>Hiring funnels and workforce reporting</h3>
+          <p>I built Power BI dashboards for recruiters, HR partners and leadership. When offer counts disagreed, I traced the difference to the delay between an offer being created and reaching the reporting system.</p>
+          <details>
+            <summary>How I checked the numbers</summary>
+            <p>I added stage dates and turnaround times to weekly recruiting reports. When a dataflow hit capacity, I narrowed its history window. I also checked that missing application stages were coming through after a source correction.</p>
+            <p>For attrition reporting, I corrected duplicate headcount records and separated transfers from exits. I analyzed attendance by team and location, then built a rolling feed for payroll inputs and reminders. I also built a self-service reporting pipeline and walked analysts through the source tables.</p>
+          </details>
+          <p class="stack">Power BI &middot; DAX &middot; Dataflows &middot; SQL &middot; Excel</p>
+        </article>
+        <article id="sync">
+          <p class="label">Recruiting operations</p>
+          <h3>Keeping recruiter spreadsheets in sync</h3>
+          <p>Recruiters worked in separate sheets, but changes also had to flow back from a central tracker. Updating every row on every run would put pressure on the API limits.</p>
+          <details>
+            <summary>Two-way updates and replies</summary>
+            <p>I staged changed records in MySQL, combined them in batches and used a key to route each update back to the right sheet. I also built a webhook to capture candidate replies. A repeated reply was ignored; malformed input returned an error.</p>
+          </details>
+          <p class="stack">MySQL &middot; n8n &middot; Google Sheets &middot; Webhooks</p>
+        </article>
+        <article id="platform">
+          <p class="label">Data infrastructure</p>
+          <h3>HR databases and pipeline reliability</h3>
+          <p>I manage HR data feeds across SAP HANA Cloud, MySQL and PostgreSQL. I sped up a recurring SAP HANA refresh and added email and chat alerts so I could investigate failed runs and restore data feeds for reports and applications.</p>
+          <details>
+            <summary>Incident response and reconciliation</summary>
+            <p>In a separate incident, a slow position-history job was holding up later tasks. I isolated the bottleneck and applied a temporary workaround for an unused field while the underlying issue was investigated.</p>
+            <p>I checked source and target records when structures changed, investigated missing and duplicate rows and coordinated fixes with vendors. For time-sensitive reports, I also verified that each snapshot reflected its own date.</p>
+            <a class="link" href="#history">Try the snapshot example &darr;</a>
+          </details>
+          <p class="stack">SAP HANA Cloud &middot; MySQL &middot; PostgreSQL &middot; Python</p>
+        </article>
+        <article id="documents">
+          <p class="label">HR operations</p>
+          <h3>Service and relieving letters</h3>
+          <p>HR operations used to prepare letters manually. I automated eligibility checks, PDF generation and email delivery in n8n for both scheduled letters and individual requests. HR can now investigate attachment and delivery failures in a shared report.</p>
+          <details>
+            <summary>From eligibility checks to a PDF reply</summary>
+            <p>For scheduled letters, I synchronized HR records, applied eligibility and template rules, and configured PDF generation. I validated the letters and messages with HR operations before release.</p>
+            <p>For email requests, my webhook rejects incomplete submissions and filters duplicates. Eligible requests get a PDF reply in the original thread. Unresolved cases stop for manual review rather than sending a letter prematurely.</p>
+          </details>
+          <p class="stack">n8n &middot; MySQL &middot; Webhooks &middot; PDF generation</p>
+        </article>
+        <article id="exports">
+          <p class="label">Finance integration</p>
+          <h3>Planning exports</h3>
+          <p>I wrote a Python export that turned aggregated workforce costs into the file format required by Finance&rsquo;s planning tool.</p>
+          <details>
+            <summary>Mapping and delivery</summary>
+            <p>I mapped the planning categories to the destination format and automated delivery to Azure Blob Storage. This export was separate from the Board Evaluation reporting workflow.</p>
+          </details>
+          <p class="stack">Python &middot; Azure Blob Storage</p>
+        </article>
+      </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="about" id="about">
-        <div class="container">
-            <div class="about-grid fade-up">
-                <div>
-                    <div class="section-eyebrow">About</div>
-                    <h2 class="section-title">From Dashboards to<br>Data Infrastructure</h2>
-                    <p class="about-text">
-                        Started as an analyst building dashboards — <strong>evolved into the owner of the entire data platform</strong> at PhonePe People Analytics within 2 years.<br><br>
-                        Today I blend <strong>analytics engineering</strong> (ETL pipelines, SAP HANA, database architecture), <strong>automation</strong> (n8n, Airflow, cron orchestration), and <strong>product ownership</strong> (computation logic, UAT, vendor specs, data governance).<br><br>
-                        I design how data moves. I build systems that keep it moving. I own what breaks when it doesn't.
-                    </p>
-                </div>
-                <div class="about-code">
-                    <div class="about-code-header">
-                        <span class="dot"></span>
-                        <span class="dot"></span>
-                        <span class="dot"></span>
-                        <span>vamshi.config.json</span>
-                    </div>
-                    <div class="about-code-body">
-                        {<br>
-                        &nbsp;&nbsp;<span class="key">"name"</span>: <span class="str">"Koppula Vamshi"</span>,<br>
-                        &nbsp;&nbsp;<span class="key">"role"</span>: <span class="str">"Analytics Engineer"</span>,<br>
-                        &nbsp;&nbsp;<span class="key">"company"</span>: <span class="str">"PhonePe"</span>,<br>
-                        &nbsp;&nbsp;<span class="key">"team"</span>: <span class="str">"People Tech"</span>,<br>
-                        &nbsp;&nbsp;<span class="key">"systems_owned"</span>: <span class="num">5</span>,<br>
-                        &nbsp;&nbsp;<span class="key">"pipelines_live"</span>: <span class="num">12</span>,<br>
-                        &nbsp;&nbsp;<span class="key">"daily_users"</span>: <span class="num">500</span>,<br>
-                        &nbsp;&nbsp;<span class="key">"location"</span>: <span class="str">"Bengaluru"</span>,<br>
-                        &nbsp;&nbsp;<span class="key">"available"</span>: <span class="num">?</span><br>
-                        &nbsp;&nbsp;<span class="comment">//data infra owner</span><br>
-                        }
-                    </div>
-                </div>
-            </div>
+    <section class="block" id="experience" aria-labelledby="career-title">
+      <div class="section-head">
+        <div>
+          <p class="label">03 / Experience</p>
+          <h2 id="career-title">From reporting to HR automation.</h2>
         </div>
+        <p>When a recruiting report disagreed with the source system, I traced the numbers back through the pipeline. That work pushed me to learn how to build the feeds myself, monitor them and recover failed runs.</p>
+      </div>
+      <div class="timeline">
+        <article id="specialist">
+          <p class="label">Oct 2025 &ndash; Present &nbsp; / &nbsp; PhonePe</p>
+          <h3>Product Data Specialist</h3>
+          <p>I manage the data models and production pipelines behind workforce planning and performance reviews. I configure role-specific reports in Performance Central, validate review assignments and build automations for recruiting and HR letters.</p>
+          <a class="link" href="#reviews">Review administration and automation &uarr;</a>
+        </article>
+        <article id="analyst">
+          <p class="label">Jul 2024 &ndash; Sep 2025 &nbsp; / &nbsp; PhonePe</p>
+          <h3>Data Analyst &middot; Fixed-term contract</h3>
+          <p>I wrote Python jobs to move HR data from SAP HANA to MySQL and built Team Pulse onboarding and 1:1 rules. I handled manager changes and withdrawn hires, supported the workforce planning rollout and worked with vendors on failed jobs.</p>
+          <a class="link" href="#onboarding">Onboarding automation &uarr;</a>
+        </article>
+        <article id="intern">
+          <p class="label">Oct 2023 &ndash; Jul 2024 &nbsp; / &nbsp; PhonePe</p>
+          <h3>People Analytics Intern</h3>
+          <p>I built a Power BI recruitment dashboard and SAP HANA calculation views to help recruiting teams follow candidates through the hiring process.</p>
+        </article>
+        <article>
+          <p class="label">Mar &ndash; Apr 2023 &nbsp; / &nbsp; Smollan</p>
+          <h3>Data Analyst Intern</h3>
+          <p>I analyzed US e-commerce sales patterns for Google Pixel to inform channel recommendations.</p>
+        </article>
+      </div>
     </section>
 
-    <!-- SYSTEMS -->
-    <section class="systems" id="systems">
-        <div class="container">
-            <div class="section-eyebrow">Engineering Scope</div>
-            <h2 class="section-title">Production Systems I Own</h2>
-            <div class="systems-grid">
-                <div class="system-card fade-up">
-                    <div class="system-icon"><i class="fas fa-calculator"></i></div>
-                    <h3>HeadcountPro / AOP</h3>
-                    <p>Workforce budget planning platform. Data layer, cost allocation engine with multi-level waterfall fallback, budget write-backs, planner computation logic.</p>
-                    <div class="system-tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">MySQL</span>
-                        <span class="tech-tag">HANA</span>
-                        <span class="tech-tag">n8n</span>
-                        <span class="tech-tag">Airflow</span>
-                    </div>
-                </div>
-                <div class="system-card fade-up">
-                    <div class="system-icon"><i class="fas fa-users"></i></div>
-                    <h3>Team Pulse</h3>
-                    <p>Manager effectiveness platform. Built onboarding + 1:1 module from scratch. Daily data feeds, mail triggers, exception handling, survey integration.</p>
-                    <div class="system-tech">
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">MySQL</span>
-                        <span class="tech-tag">n8n</span>
-                        <span class="tech-tag">Webhooks</span>
-                    </div>
-                </div>
-                <div class="system-card fade-up">
-                    <div class="system-icon"><i class="fas fa-chart-line"></i></div>
-                    <h3>Performance Central</h3>
-                    <p>Performance review system. Daily sync pipelines, source-target validation, AI Summary module, scheduler operations, nomination dashboards.</p>
-                    <div class="system-tech">
-                        <span class="tech-tag">SQL</span>
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">Power BI</span>
-                        <span class="tech-tag">Cron</span>
-                    </div>
-                </div>
-                <div class="system-card fade-up">
-                    <div class="system-icon"><i class="fas fa-robot"></i></div>
-                    <h3>n8n Automation Platform</h3>
-                    <p>12+ production workflows — employee packets, WhatsApp hiring, health monitors, scheduled syncs, mail triggers, data quality alerts.</p>
-                    <div class="system-tech">
-                        <span class="tech-tag">n8n</span>
-                        <span class="tech-tag">REST APIs</span>
-                        <span class="tech-tag">Webhooks</span>
-                        <span class="tech-tag">Python</span>
-                    </div>
-                </div>
-                <div class="system-card fade-up">
-                    <div class="system-icon"><i class="fas fa-database"></i></div>
-                    <h3>SAP HANA Data Lake</h3>
-                    <p>Enterprise people data platform (Admin). Schema design, BAS calculation views, dataflows, query optimization, 24/7 automated monitoring.</p>
-                    <div class="system-tech">
-                        <span class="tech-tag">SAP HANA Cloud</span>
-                        <span class="tech-tag">BAS Studio</span>
-                        <span class="tech-tag">SQL</span>
-                    </div>
-                </div>
-                <div class="system-card fade-up">
-                    <div class="system-icon"><i class="fas fa-clipboard-check"></i></div>
-                    <h3>Board Evaluation Tool</h3>
-                    <p>Data layer, tracker metric generation, automated insight sheets via n8n for leadership board reviews and effectiveness scoring.</p>
-                    <div class="system-tech">
-                        <span class="tech-tag">n8n</span>
-                        <span class="tech-tag">Google Sheets</span>
-                        <span class="tech-tag">Python</span>
-                        <span class="tech-tag">MySQL</span>
-                    </div>
-                </div>
-                <div class="system-card fade-up">
-                    <div class="system-icon"><i class="fas fa-tachometer-alt"></i></div>
-                    <h3>Power BI Analytics Layer</h3>
-                    <p>Enterprise HR dashboards, dataflow management, KPI reporting, automated executive decks. TA funnels, workforce metrics, performance tracking.</p>
-                    <div class="system-tech">
-                        <span class="tech-tag">Power BI</span>
-                        <span class="tech-tag">DAX</span>
-                        <span class="tech-tag">Dataflows</span>
-                        <span class="tech-tag">HANA</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="block" id="skills" aria-labelledby="tools-title">
+      <div>
+        <p class="label">04 / Technical expertise</p>
+        <h2 id="tools-title">Skills in practice.</h2>
+      </div>
+      <div>
+        <dl>
+          <div>
+            <dt>Workflow automation</dt>
+            <dd class="stack">n8n &middot; REST APIs &middot; Webhooks &middot; Apps Script</dd>
+            <dd>I connect scheduled jobs and incoming events, with retries, duplicate checks and failure alerts.</dd>
+            <dd><a class="link" href="#onboarding">Team Pulse onboarding &amp; 1:1s &uarr;</a></dd>
+          </div>
+          <div>
+            <dt>Analytics engineering</dt>
+            <dd class="stack">Python &middot; SQL &middot; SAP HANA Cloud &middot; MySQL &middot; PostgreSQL</dd>
+            <dd>I build ETL pipelines, stored procedures, calculation views and historical snapshots for workforce planning.</dd>
+            <dd><a class="link" href="#planning">HeadcountPro budgeting &uarr;</a></dd>
+          </div>
+          <div>
+            <dt>Business intelligence</dt>
+            <dd class="stack">Power BI &middot; DAX &middot; Dataflows &middot; Excel &middot; Google Sheets</dd>
+            <dd>I define recruiting funnel, attrition and performance measures and reconcile dashboard totals against source records.</dd>
+            <dd><a class="link" href="#reporting">Recruiting and workforce reports &uarr;</a></dd>
+          </div>
+          <div>
+            <dt>Production reliability</dt>
+            <dd class="stack">Linux &middot; Monitoring &middot; Azure Blob Storage</dd>
+            <dd>I validate role-based access, support user acceptance testing, monitor scheduled feeds and recover failed runs.</dd>
+            <dd><a class="link" href="#platform">SAP HANA refresh and recovery &uarr;</a></dd>
+          </div>
+        </dl>
+        <a class="link" href="https://github.com/VamshiTheDataAlchemy/PortfolioProjectSQL/blob/main/COVID%20-Data%20Exploration.sql">Public SQL sample: joins and window functions &nearr;</a>
+      </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="experience" id="experience">
-        <div class="container">
-            <div class="section-eyebrow">Career</div>
-            <h2 class="section-title">Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item current fade-up">
-                    <div class="timeline-header">
-                        <div>
-                            <div class="timeline-role">Product Data Analyst — Analytics Engineering</div>
-                            <div class="timeline-company">PhonePe — People Tech</div>
-                        </div>
-                        <span class="timeline-badge">Current</span>
-                    </div>
-                    <div class="timeline-date">Oct 2025 – Present</div>
-                    <p class="timeline-desc">Admin of enterprise HR data lake. Build data backends for 5 production applications. Architect Data Layer HeadcountPro/AOP end-to-end. Engineer production ETL pipelines. Build 12+ n8n automations. Design computation logic, data governance, production infrastructure.</p>
-                </div>
-                <div class="timeline-item fade-up">
-                    <div class="timeline-header">
-                        <div>
-                            <div class="timeline-role">Data Analyst (FTC)</div>
-                            <div class="timeline-company">PhonePe — People Tech</div>
-                        </div>
-                    </div>
-                    <div class="timeline-date">Jul 2024 – Sep 2025</div>
-                    <p class="timeline-desc">Built Power BI dashboards and dataflows for TA/HRBPs. Complex analytical SQL on SAP HANA for worforce planning. Built the Python automation layer. Assumed data ownership of custom HR applications.</p>
-                </div>
-                <div class="timeline-item fade-up">
-                    <div class="timeline-header">
-                        <div>
-                            <div class="timeline-role">People Analytics Intern</div>
-                            <div class="timeline-company">PhonePe — HR Analytics</div>
-                        </div>
-                    </div>
-                    <div class="timeline-date">Oct 2023 – Jul 2024</div>
-                    <p class="timeline-desc">Built Talent Acquisition Dashboard in Power BI. Created calculation views in BAS Studio on SAP HANA — the semantic data layer still powering all downstream BI reporting today.</p>
-                </div>
-                <div class="timeline-item fade-up">
-                    <div class="timeline-header">
-                        <div>
-                            <div class="timeline-role">Data Analyst Intern</div>
-                            <div class="timeline-company">Smollan — Google Pixel, US Strategy & Analytics</div>
-                        </div>
-                    </div>
-                    <div class="timeline-date">Mar 2023 – Apr 2023</div>
-                    <p class="timeline-desc">E-commerce dataset analysis for Google Pixel US channel strategy. Sales pattern analysis and strategic recommendations.</p>
-                </div>
-            </div>
-        </div>
+    <section class="block split" id="history" aria-labelledby="history-title">
+      <div>
+        <p class="label">05 / Model study</p>
+        <h2 id="history-title">Should a new hire change last month&rsquo;s headcount?</h2>
+        <p class="lead">I found that the latest status of a position could change how it appeared in an earlier report. I worked with the implementation team to clarify the rule: use the status valid on the snapshot date.</p>
+        <p>Switch between months to see why a position and its occupant need separate histories.</p>
+      </div>
+      <figure>
+        <figcaption class="label">Position history &nbsp; / &nbsp; Fictional data</figcaption>
+        <fieldset>
+          <legend>Select a month-end snapshot</legend>
+          <input type="radio" name="month" id="oct" checked>
+          <label for="oct">October</label>
+          <input type="radio" name="month" id="nov">
+          <label for="nov">November</label>
+          <div class="positions" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i class="change"></i><i class="open"></i><i class="open"></i><i class="open"></i>
+          </div>
+          <div class="snapshot" aria-live="polite">
+            <p class="oct"><strong>8 filled</strong> &middot; 4 vacant</p>
+            <p class="nov"><strong>9 filled</strong> &middot; 3 vacant</p>
+            <p class="oct">Four positions are open. One of them will be filled in November.</p>
+            <p class="nov">One hire, still twelve positions. October stays at eight filled because each snapshot uses the status on that date.</p>
+          </div>
+        </fieldset>
+      </figure>
     </section>
-
-    <!-- SILLS -->
-    <section class="sills" id="sills">
-        <div class="container">
-            <div class="section-eyebrow">Stack</div>
-            <h2 class="section-title">Technical Proficiency</h2>
-            <div class="skills-grid">
-                <div class="skill-category fade-up">
-                    <h4><i class="fas fa-code"></i> Languages</h4>
-                    <div class="skill-list">
-                        <div class="skill-item"><span class="name">Python</span><div class="skill-bar"><div class="skill-bar-fill expert"></div></div></div>
-                        <div class="skill-item"><span class="name">SQL</span><div class="skill-bar"><div class="skill-bar-fill expert"></div></div></div>
-                        <div class="skill-item"><span class="name">DAX</span><div class="skill-bar"><div class="skill-bar-fill advanced"></div></div></div>
-                    </div>
-                </div>
-                <div class="skill-category fade-up">
-                    <h4><i class="fas fa-server"></i> Databases</h4>
-                    <div class="skill-list">
-                        <div class="skill-item"><span class="name">SAP HANA Cloud</span><div class="skill-bar"><div class="skill-bar-fill expert"></div></div></div>
-                        <div class="skill-item"><span class="name">MySQL</span><div class="skill-bar"><div class="skill-bar-fill expert"></div></div></div>
-                        <div class="skill-item"><span class="name">PostgreSQL</span><div class="skill-bar"><div class="skill-bar-fill proficient"></div></div></div>
-                    </div>
-                </div>
-                <div class="skill-category fade-up">
-                    <h4><i class="fas fa-cogs"></i> Orchestration</h4>
-                    <div class="skill-list">
-                        <div class="skill-item"><span class="name">n8n</span><div class="skill-bar"><div class="skill-bar-fill expert"></div></div></div>
-                        <div class="skill-item"><span class="name">Airflow</span><div class="skill-bar"><div class="skill-bar-fill advanced"></div></div></div>
-                        <div class="skill-item"><span class="name">Cron / Schedulers</span><div class="skill-bar"><div class="skill-bar-fill advanced"></div></div></div>
-                    </div>
-                </div>
-                <div class="skill-category fade-up">
-                    <h4><i class="fas fa-project-diagram"></i> Engineering</h4>
-                    <div class="skill-list">
-                        <div class="skill-item"><span class="name">ETL Pipelines</span><div class="skill-bar"><div class="skill-bar-fill expert"></div></div></div>
-                        <div class="skill-item"><span class="name">Data Modeling</span><div class="skill-bar"><div class="skill-bar-fill advanced"></div></div></div>
-                        <div class="skill-item"><span class="name">REST APIs</span><div class="skill-bar"><div class="skill-bar-fill advanced"></div></div></div>
-                    </div>
-                </div>
-                <div class="skill-category fade-up">
-                    <h4><i class="fas fa-chart-bar"></i> BI & Analytics</h4>
-                    <div class="skill-list">
-                        <div class="skill-item"><span class="name">Power BI</span><div class="skill-bar"><div class="skill-bar-fill expert"></div></div></div>
-                        <div class="skill-item"><span class="name">Dataflows</span><div class="skill-bar"><div class="skill-bar-fill advanced"></div></div></div>
-                        <div class="skill-item"><span class="name">BAS Studio</span><div class="skill-bar"><div class="skill-bar-fill advanced"></div></div></div>
-                    </div>
-                </div>
-                <div class="skill-category fade-up">
-                    <h4><i class="fas fa-terminal"></i> Platform</h4>
-                    <div class="skill-list">
-                        <div class="skill-item"><span class="name">Linux / VM</span><div class="skill-bar"><div class="skill-bar-fill advanced"></div></div></div>
-                        <div class="skill-item"><span class="name">Git</span><div class="skill-bar"><div class="skill-bar-fill advanced"></div></div></div>
-                        <div class="skill-item"><span class="name">Google APIs</span><div class="skill-bar"><div class="skill-bar-fill proficient"></div></div></div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="block split" id="education" aria-labelledby="education-title">
+      <div>
+        <p class="label">06 / Education</p>
+        <h2 id="education-title">Education.</h2>
+      </div>
+      <div class="timeline">
+        <article>
+          <p class="medal"><span aria-hidden="true">&#9733;</span> Gold Medalist</p>
+          <h3>MBA in Business Analytics</h3>
+          <p>Presidency University, Bengaluru &middot; 2021 &ndash; 2023</p>
+        </article>
+        <article>
+          <p class="label">2018 &ndash; 2021</p>
+          <h3>B.Sc. in Computer Science</h3>
+          <p>Chaitanya Degree College</p>
+        </article>
+      </div>
     </section>
-
-    <!-- EDUCATION -->
-    <section class="education" id="education">
-        <div class="container">
-            <div class="section-eyebrow">Education</div>
-            <h2 class="section-title">Academic Background</h2>
-            <div class="edu-grid fade-up">
-                <div class="edu-card">
-                    <h3>MBA — Business Analytics</h3>
-                    <p class="school">Presidency University, Bangalore</p>
-                    <p class="year">2021 – 2023</p>
-                    <div class="gold-badge"><i class="fas fa-trophy"></i> Gold Medalist</div>
-                </div>
-                <div class="edu-card">
-                    <h3>B.Sc — Computer Science</h3>
-                    <p class="school">Chaitanya Degree College</p>
-                    <p class="year">2018 – 2021</p>
-                </div>
-            </div>
+    <section class="block split" id="resumes" aria-labelledby="cv-title">
+      <div>
+        <p class="label">07 / Resumes</p>
+        <h2 id="cv-title">Download my resume.</h2>
+        <p class="lead">Choose the product edition for business decisions and cross-team delivery, or the engineering edition for data models, integration and reliability.</p>
+        <a class="link" href="resume.html">View the web resume &nearr;</a>
+      </div>
+      <div>
+        <div class="download">
+          <h3>HR products &amp; automation</h3>
+          <a href="resumes/Koppula_Vamshi_Data_Products.pdf" download aria-label="Download detailed data products PDF">PDF</a>
+          <a href="resumes/Koppula_Vamshi_Data_Products.docx" download aria-label="Download detailed data products DOCX">DOCX</a>
         </div>
+        <div class="download">
+          <h3>Analytics engineering</h3>
+          <a href="resumes/Koppula_Vamshi_Engineering_Detailed.pdf" download aria-label="Download detailed analytics engineering PDF">PDF</a>
+          <a href="resumes/Koppula_Vamshi_Engineering_Detailed.docx" download aria-label="Download detailed analytics engineering DOCX">DOCX</a>
+        </div>
+        <details>
+          <summary>Prefer a one-page resume?</summary>
+          <div class="download">
+            <h3>People analytics</h3>
+            <a href="resumes/Koppula_Vamshi_People_Analytics.pdf" download aria-label="Download short people analytics PDF">PDF</a>
+            <a href="resumes/Koppula_Vamshi_People_Analytics.docx" download aria-label="Download short people analytics DOCX">DOCX</a>
+          </div>
+          <div class="download">
+            <h3>Analytics engineering</h3>
+            <a href="resumes/Koppula_Vamshi_Analytics_Engineering.pdf" download aria-label="Download short engineering PDF">PDF</a>
+            <a href="resumes/Koppula_Vamshi_Analytics_Engineering.docx" download aria-label="Download short engineering DOCX">DOCX</a>
+          </div>
+        </details>
+      </div>
     </section>
-
-    <!-- CONTACT -->
-    <section class="contact" id="contact">
-        <div class="container fade-up">
-            <div class="section-eyebrow">Connect</div>
-            <h2 class="section-title">Let's Build Something</h2>
-            <p class="contact-sub">Open to analytics engineering, data platform, and product ownership roles.</p>
-            <div class="contact-links">
-                <a href="mailto:vamshinaidukoppula@gmail.com" class="contact-card">
-                    <i class="fas fa-envelope"></i> vamshinaidukoppula@gmail.com
-                </a>
-                <a href="https://linkedin.com/in/koppulavamshi" target="_blank" class="contact-card">
-                    <i class="fab fa-linkedin"></i> LinkedIn
-                </a>
-                <a href="https://github.com/VamshiTheDataAlchemy" target="_blank" class="contact-card">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
-                <a href="tel:+919617296372" class="contact-card">
-                    <i class="fas fa-phone"></i> +91 9617296372
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <div class="footer-inner">
-                <p>&copy; 2025 Koppula Vamshi — Bengaluru, India</p>
-                <p class="footer-tech">built with <span>&lt;code/&gt;</span></p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- SCROLL ANIMATION JS -->
-    <script>
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-        // Smooth nav highlight
-        const sections = document.querySelectorAll('section[id]');
-        window.addEventListener('scroll', () => {
-            const scrollY = window.pageYOffset;
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 100;
-                const sectionId = section.getAttribute('id');
-                const link = document.querySelector(`.nav-links a[href="#${sectionId}"]`);
-                if (link) {
-                    if (scrollY >= sectionTop && scrollY < sectionTop + section.offsetHeight) {
-                        link.style.color = 'var(--accent)';
-                    } else {
-                        link.style.color = '';
-                    }
-                }
-            });
-        });
-
-        // Animated counter
-        const counters = document.querySelectorAll('.metric-value');
-        const counterObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const text = el.textContent;
-                    const num = parseInt(text);
-                    if (!isNaN(num) && !el.dataset.animated) {
-                        el.dataset.animated = 'true';
-                        let current = 0;
-                        const suffix = text.replace(/[0-9]/g, '');
-                        const increment = Math.ceil(num / 40);
-                        const timer = setInterval(() => {
-                            current += increment;
-                            if (current >= num) {
-                                current = num;
-                                clearInterval(timer);
-                            }
-                            el.textContent = current + suffix;
-                        }, 30);
-                    }
-                }
-            });
-        }, { threshold: 0.5 });
-
-        counters.forEach(el => counterObserver.observe(el));
-    </script>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <p class="label">08 / Contact &nbsp; &middot; &nbsp; Bengaluru, India</p>
+      <h2>Get in touch.</h2>
+      <p>I&rsquo;m open to analytics engineering, data analytics, people analytics, HR technology and automation roles in Bengaluru or Hyderabad.</p>
+      <a class="email" href="mailto:vamshinaidukoppula@gmail.com">vamshinaidukoppula@gmail.com</a>
+      <a class="phone" href="tel:+919617296372">+91 96172 96372</a>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/koppulavamshi/">LinkedIn &nearr;</a>
+        <a href="https://github.com/VamshiTheDataAlchemy">GitHub &nearr;</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
